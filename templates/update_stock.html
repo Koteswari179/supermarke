@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Update Stock{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Update Stock for "{{ product.name }}"</h2>
+
+    <p>
+        Current Stock: 
+        {% if stock.quantity == 0 %}
+            <span class="text-danger fw-bold">Out of Stock</span>
+        {% else %}
+            <span class="text-success">{{ stock.quantity }}</span>
+        {% endif %}
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="quantity" class="form-label">Quantity</label>
+            <input type="number" name="quantity" id="quantity" class="form-control" min="1" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Action</label>
+            <select name="action" class="form-select" required>
+                <option value="add">Add to Stock</option>
+                <option value="subtract">Subtract from Stock</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Stock</button>
+        <a href="{% url 'product_list' %}" class="btn btn-secondary">Back to Products</a>
+    </form>
+</div>
+{% endblock %}

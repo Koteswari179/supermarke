@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}My Addresses{% endblock %}
+
+{% block content %}
+<h2>{{ user.name }} - Saved Addresses</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <!-- Previous Order Addresses -->
+    {% if addresses %}
+    <h5>Addresses from Previous Orders:</h5>
+    <table class="table table-bordered mt-2">
+        <thead>
+            <tr>
+                <!-- <th>Select</th> -->
+                <th>#</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for addr in addresses %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ addr.name }}</td>
+                <td>{{ addr.phone }}</td>
+                <td>{{ addr.address }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">No previous order addresses found.</p>
+    {% endif %}
+
+    <!-- Saved Addresses -->
+    {% if saved_addresses %}
+    <h5 class="mt-4">Saved Addresses:</h5>
+    <!-- <table class="table table-bordered mt-2">
+        <thead>
+            <tr>
+                <th>Select</th>
+                <th>#</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for addr in saved_addresses %}
+            <tr>
+                <td>
+                    <input type="radio" name="selected_address" value="{{ addr.id }}">
+                </td>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ addr.name }}</td>
+                <td>{{ addr.phone }}</td>
+                <td>{{ addr.address }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <!-- Submit selected address -->
+    <button type="submit" name="use_selected" class="btn btn-primary mt-2">Use Selected Address</button>
+</form>
+
+<!-- Button to show Add New Address form -->
+<button id="showNewAddressForm" class="btn btn-success mt-4">Add New Address</button>
+
+<!-- Add New Address Form (hidden by default) -->
+<form id="newAddressForm" method="POST" style="display: none;" class="mt-3">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>New Name</label>
+        <input type="text" name="new_name" class="form-control" placeholder="Enter name" required>
+    </div>
+    <div class="mb-3">
+        <label>New Phone</label>
+        <input type="text" name="new_phone" class="form-control" placeholder="Enter phone" required>
+    </div>
+    <div class="mb-3">
+        <label>New Address</label>
+        <textarea name="new_address" class="form-control" rows="3" placeholder="Enter address" required></textarea>
+    </div>
+    <button type="submit" name="save_new" class="btn btn-success">Save Address</button>
+</form>
+
+<a href="{% url 'home' %}" class="btn btn-secondary mt-3">Back to Home</a>
+
+<script>
+    // Show Add New Address form on button click
+    document.getElementById('showNewAddressForm').addEventListener('click', function() {
+        var form = document.getElementById('newAddressForm');
+        if(form.style.display === 'none') {
+            form.style.display = 'block';
+            this.style.display = 'none';  // hide the button after showing form
+        }
+    });
+</script> -->
+
+{% endblock %}

@@ -1,0 +1,78 @@
+<!-- {% extends "base.html" %} -->
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h2>Checkout</h2>
+
+<form method="POST" action="{% url 'checkout' %}">
+    {% csrf_token %}
+
+    <!-- Previous Orders Table -->
+    {% if previous_orders %}
+    <h5>Select from Previous Orders:</h5>
+    <table class="table table-bordered mt-2">
+        <thead>
+            <tr>
+                <th>Select</th>
+                <th>#</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in previous_orders %}
+            <tr>
+                <td>
+                    <input type="radio" name="selected_order" value="{{ order.id }}">
+                </td>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ order.name }}</td>
+                <td>{{ order.phone }}</td>
+                <td>{{ order.address }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="text-muted">Or add new details:</p>
+    {% endif %}
+
+    <!-- Button to show new details form -->
+    <button type="button" id="showNewDetails" class="btn btn-success mb-3">
+        Add New Details
+    </button>
+
+    <!-- New / Manual Entry Form -->
+    <div id="newDetailsForm" style="display: none;">
+        <div class="mb-3">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ initial_name }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Phone</label>
+            <input type="text" name="phone" value="{{ initial_phone }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Address</label>
+            <textarea name="address" class="form-control">{{ initial_address }}</textarea>
+        </div>
+    </div>
+
+    <p><strong>Total: ₹{{ total_amount }}</strong></p>
+
+    <!-- Place Order Button -->
+    <button type="submit" class="btn btn-primary">
+        Place Order
+    </button>
+</form>
+
+<script>
+document.getElementById('showNewDetails').addEventListener('click', function () {
+    document.getElementById('newDetailsForm').style.display = 'block';
+    this.style.display = 'none';
+});
+</script>
+
+{% endblock %}

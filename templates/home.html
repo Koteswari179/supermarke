@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<main class="container-fluid mt-4 px-3">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section mb-5">
+        <h1>Shop Fast, Delivered in Minutes!</h1>
+        <p>Fresh groceries and essentials at your doorstep.</p>
+        <a href="#categories" class="btn btn-light btn-lg">Start Shopping</a>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories">
+        <h2 class="section-title">Shop by Categories</h2>
+
+        {% if categories %}
+        <div class="category-container">
+            {% for category in categories %}
+            <div class="category-box">
+                {% if category.image %}
+                <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                {% else %}
+                <img src="{% static 'images/no_image.png' %}">
+                {% endif %}
+                <div class="category-name">{{ category.name }}</div>
+                <a href="{% url 'product_list_by_category' category.id %}" class="btn btn-outline-primary btn-sm">
+                    Explore
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center text-muted">No categories available</p>
+        {% endif %}
+    </section>
+
+    <!-- TRENDING PRODUCTS -->
+    <section class="mt-5">
+        <h2 class="section-title">Trending Products</h2>
+
+        {% if products %}
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+
+                <!-- IMAGE + OUT OF STOCK + WATCHLIST -->
+                <div class="product-image-wrapper">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+                    {% else %}
+                        <img src="{% static 'images/no_image.png' %}" class="product-img">
+                    {% endif %}
+
+                    {% if product.stock.quantity == 0 %}
+                        <div class="out-of-stock-overlay">Out of Stock</div>
+                    {% endif %}
+
+                    <!-- WATCHLIST ICON -->
+                    <a href="{% url 'toggle_watchlist' product.id %}"
+                       class="watchlist-icon"
+                       title="Toggle Watchlist">
+                        {% if product.id in watchlist_products %}❤️{% else %}🤍{% endif %}
+                    </a>
+                </div>
+
+                <div class="product-name">{{ product.name }}</div>
+
+                <div class="price">₹{{ product.price }}</div>
+
+                {% if product.mrp %}
+                    <small class="text-muted text-decoration-line-through">₹{{ product.mrp }}</small>
+                {% endif %}
+
+                {% if product.discount_percent %}
+                    <div class="text-success small">{{ product.discount_percent }}% OFF</div>
+                {% endif %}
+
+                {% if product.stock.quantity == 0 %}
+                    <span class="badge bg-danger w-100 mt-2">Out of Stock</span>
+                {% else %}
+                    <a href="{% url 'add_to_cart' product.id %}" class="btn btn-outline-success w-100 mt-2">
+                        ADD
+                    </a>
+                {% endif %}
+
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center text-muted">No products available</p>
+        {% endif %}
+    </section>
+
+</main>
+
+<style>
+/* ---------- HERO ---------- */
+.hero-section {
+    background: linear-gradient(135deg, #ff6f61, #00c853);
+    color: white;
+    text-align: center;
+    padding: 4rem 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+.hero-section h1 {
+    font-size: 3rem;
+    font-weight: 700;
+}
+.hero-section p {
+    font-size: 1.2rem;
+    margin: 1rem 0 2rem;
+}
+.hero-section .btn {
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+/* ---------- SECTION TITLE ---------- */
+.section-title {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- CATEGORIES ---------- */
+.category-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+.category-box {
+    min-width: 140px;
+    background: #fff;
+    padding: 15px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+.category-box:hover { transform: translateY(-6px); }
+.category-box img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.category-name { margin-top: 10px; font-weight: 600; }
+
+/* ---------- PRODUCTS ---------- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 22px;
+}
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+.product-card:hover { transform: translateY(-6px); }
+
+.product-image-wrapper {
+    position: relative;
+}
+.product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* WATCHLIST ICON */
+.watchlist-icon {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: white;
+    border-radius: 50%;
+    padding: 6px 8px;
+    font-size: 16px;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s, background 0.2s;
+}
+.watchlist-icon:hover {
+    transform: scale(1.2);
+    background: #ffe6e6;
+}
+
+/* OUT OF STOCK OVERLAY */
+.out-of-stock-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #d32f2f;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.product-name { font-weight: 600; margin-top: 10px; }
+.price { font-weight: 700; color: #2e7d32; font-size: 1.1rem; }
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 576px) {
+    .hero-section { padding: 2.5rem 1rem; }
+    .hero-section h1 { font-size: 1.6rem; }
+    .hero-section p { font-size: 0.95rem; }
+    .category-box { min-width: 100px; padding: 10px; }
+    .category-box img { width: 90px; height: 90px; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .product-card { padding: 10px; }
+    .product-card img { height: 130px; }
+    .product-name { font-size: 0.9rem; }
+    .price { font-size: 1rem; }
+    .btn-outline-success { font-size: 0.85rem; }
+}
+</style>
+
+{% endblock %}

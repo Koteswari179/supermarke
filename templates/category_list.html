@@ -1,0 +1,30 @@
+{% extends "admin_dashboard.html" %}
+{% block title %}Category List{% endblock %}
+
+{% block content %}
+<h2>Categories</h2>
+<a href="{% url 'add_category' %}" class="btn btn-success mb-2">Add New Category</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Image</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for category in categories %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ category.name }}</td>
+            <td>
+                {% if category.image %}
+                <img src="{{ category.image.url }}" alt="{{ category.name }}" width="50">
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

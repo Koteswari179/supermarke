@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+<h2>My Orders</h2>
+
+{% if orders %}
+    {% for order in orders %}
+        <div class="card mb-3">
+            <div class="card-header">
+                Order #{{ forloop.counter }} —
+                ₹{{ order.total_amount }} —
+                {{ order.created_at|date:"d M Y" }} —
+                <strong>{{ order.status }}</strong>
+            </div>
+
+            <div class="card-body">
+                <h5>Items:</h5>
+
+                <table class="table table-bordered align-middle">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.orderitem_set.all %}
+                        <tr>
+                            <td>
+                                {% if item.product and item.product.image %}
+                                    <img src="{{ item.product.image.url }}"
+                                         alt="{{ item.product.name }}"
+                                         width="60" height="60"
+                                         style="object-fit: cover;">
+                                {% else %}
+                                    <span class="text-muted">No Image</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ item.product.name}}
+                            </td>
+
+                            <td>₹{{ item.price }}</td>
+                            <td>{{ item.quantity }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="text-danger">You have no orders yet.</p>
+{% endif %}
+
+<a href="{% url 'home' %}" class="btn btn-primary mt-3">Back to Home</a>
+{% endblock %}

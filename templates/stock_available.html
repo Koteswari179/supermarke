@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; background:#f7f7f7; padding:20px;">
+
+<div style="max-width:500px; background:#fff; margin:auto; padding:20px; border-radius:8px; text-align:center;">
+
+    <h2 style="color:#2e7d32;">🎉 Back in Stock!</h2>
+
+    {% if product.image %}
+        <img src="{{ product.image.url }}"
+             alt="{{ product.name }}"
+             style="width:200px; border-radius:10px;">
+    {% endif %}
+
+    <h3>{{ product.name }}</h3>
+
+    <p style="font-size:16px; color:#333;">
+        Price: <b>₹{{ product.price }}</b>
+    </p>
+
+    <p>
+        The product you were waiting for is now available.
+        Grab it before it goes out of stock again!
+    </p>
+
+    <a href="http://127.0.0.1:8000/product/{{ product.id }}/"
+       style="display:inline-block; background:#2e7d32; color:#fff;
+              padding:10px 20px; border-radius:6px;
+              text-decoration:none; font-weight:bold;">
+        View Product
+    </a>
+
+</div>
+
+</body>
+</html>

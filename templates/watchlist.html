@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="mb-3">My Watchlist ❤️</h3>
+
+    {% if watchlist %}
+    <div class="row">
+        {% for item in watchlist %}
+        <div class="col-md-3 mb-4">
+            <div class="card watchlist-card h-100">
+
+                <!-- PRODUCT IMAGE -->
+                <a href="{% url 'product_detail' item.product.id %}" class="image-wrapper">
+                    {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}"
+                             class="card-img-top card-img-custom
+                             {% if item.product.stock and item.product.stock.quantity <= 0 %}blur-img{% endif %}">
+                    {% else %}
+                        <img src="{% static 'images/no_image.png' %}"
+                             class="card-img-top card-img-custom">
+                    {% endif %}
+
+                    {% if item.product.stock and item.product.stock.quantity <= 0 %}
+                        <div class="out-of-stock-text">Out of Stock</div>
+                    {% endif %}
+                </a>
+
+                <!-- BODY -->
+                <div class="card-body text-center d-flex flex-column">
+                    <h6 class="text-truncate">{{ item.product.name }}</h6>
+                    <p class="fw-bold">₹{{ item.product.price }}</p>
+
+                    <div class="d-flex justify-content-center gap-2 mt-auto">
+
+                        {% if item.product.stock and item.product.stock.quantity > 0 %}
+                        <a href="{% url 'add_to_cart' item.product.id %}"
+                           class="btn btn-success btn-sm">
+                            <i class="bi bi-cart-fill"></i>
+                        </a>
+                        {% endif %}
+
+                        <a href="{% url 'toggle_watchlist' item.product.id %}"
+                           class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash-fill"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="text-center text-muted">No items in watchlist.</p>
+    {% endif %}
+</div>
+
+<style>
+.watchlist-card {
+    height: 360px;
+}
+
+.card-img-custom {
+    height: 180px;
+    object-fit: cover;
+}
+
+/* BLUR EFFECT */
+.blur-img {
+    filter: blur(4px) !important;
+    opacity: 0.6;
+}
+
+/* IMAGE WRAPPER */
+.image-wrapper {
+    position: relative;
+    display: block;
+}
+
+/* OUT OF STOCK OVERLAY */
+.out-of-stock-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.75);
+    color: #fff;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+/* TEXT TRUNCATE */
+.text-truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+</style>
+
+{% endblock %}
